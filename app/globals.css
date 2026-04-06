@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f7f2ea;
+  --foreground: #1f2b2a;
+  --panel: rgba(255, 251, 246, 0.82);
+  --panel-strong: rgba(255, 249, 242, 0.95);
+  --border: rgba(35, 66, 58, 0.12);
+  --display-font: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --body-font: "SUIT", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(201, 123, 92, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(109, 133, 106, 0.18), transparent 24%),
+    linear-gradient(180deg, #fbf6ef 0%, #f5eee4 42%, #f4f0ea 100%);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--body-font);
+  background:
+    radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.74), transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(248, 228, 214, 0.68), transparent 24%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.display-font {
+  font-family: var(--display-font);
+  letter-spacing: -0.02em;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(35, 66, 58, 0.12);
+}
+
+.panel-strong {
+  background: var(--panel-strong);
+  border: 1px solid rgba(35, 66, 58, 0.16);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(35, 66, 58, 0.16);
+}
+
+.page-glow::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent 78%);
+}
+
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 6rem);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
