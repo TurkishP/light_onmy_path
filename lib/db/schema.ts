@@ -6,6 +6,13 @@ export type GroupPrivacy = "invite" | "community" | "open";
 export type Mood = "peaceful" | "grateful" | "hopeful" | "restless" | "heavy";
 export type SubscriptionTier = "free" | "plus" | "creator" | "church";
 
+export interface PrivacySettings {
+  defaultEntryVisibility: VisibilityScope;
+  panicPrivateModeEnabled: boolean;
+  openQtProfileEnabled: boolean;
+  profileVisibility: ProfileVisibility;
+}
+
 export interface UserProfile {
   id: string;
   handle: string;
@@ -21,6 +28,7 @@ export interface UserProfile {
   isVerifiedCreator: boolean;
   spiritualRole?: string;
   streakDays: number;
+  privacy: PrivacySettings;
 }
 
 export interface Community {
@@ -71,6 +79,7 @@ export interface QtEntry {
   visibility: VisibilityScope;
   communityId?: string;
   groupId?: string;
+  visibilityUpdatedAt?: string;
 }
 
 export interface Comment {
@@ -119,7 +128,7 @@ export interface SubscriptionPlan {
 export const schemaBlueprint = [
   {
     table: "profiles",
-    purpose: "Store account identity, onboarding metadata, visibility settings, and open-QT status."
+    purpose: "Store account identity, onboarding metadata, privacy defaults, panic mode, and open-QT status."
   },
   {
     table: "communities / groups / memberships",
@@ -149,6 +158,9 @@ create table profiles (
   church_name text,
   church_visible boolean not null default false,
   profile_visibility text not null check (profile_visibility in ('private', 'church', 'public')),
+  default_entry_visibility text not null default 'private' check (default_entry_visibility in ('private', 'group', 'community', 'followers', 'public')),
+  panic_private_mode_enabled boolean not null default false,
+  open_qt_profile_enabled boolean not null default false,
   avatar_label text not null,
   avatar_tone text not null,
   is_open_account boolean not null default false,
@@ -207,6 +219,7 @@ create table qt_entries (
   tags text[] not null default '{}',
   mood text,
   visibility text not null check (visibility in ('private', 'group', 'community', 'followers', 'public')),
+  visibility_updated_at timestamptz not null default now(),
   created_at timestamptz not null default now()
 );
 

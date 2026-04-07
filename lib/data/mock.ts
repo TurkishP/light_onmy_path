@@ -19,25 +19,31 @@ export const profiles: UserProfile[] = [
   {
     id: "user-hana",
     handle: "hana-kim",
-    displayName: "김하나",
-    bio: "새벽 QT를 다시 습관으로 만들고 싶은 직장인. 혼자서 흔들리지 않도록 함께 걷는 공동체를 찾고 있어요.",
-    favoriteVerse: "시편 119:105",
-    churchName: "빛의길교회",
+    displayName: "Hana Kim",
+    bio: "A young professional trying to rebuild a steady morning QT rhythm without doing it alone.",
+    favoriteVerse: "Psalm 119:105",
+    churchName: "Grace Harbor Church",
     churchVisible: true,
     profileVisibility: "church",
     avatarLabel: "HK",
     avatarTone: "from-rose-200 via-orange-100 to-amber-100",
     isOpenAccount: false,
     isVerifiedCreator: false,
-    streakDays: 18
+    streakDays: 18,
+    privacy: {
+      defaultEntryVisibility: "private",
+      panicPrivateModeEnabled: false,
+      openQtProfileEnabled: false,
+      profileVisibility: "church"
+    }
   },
   {
     id: "user-jun",
     handle: "pastor-jun",
-    displayName: "박준 목사",
-    bio: "복잡한 하루 안에서 말씀을 짧고 깊게 붙드는 법을 나눕니다.",
-    favoriteVerse: "요한복음 15:5",
-    churchName: "빛의길교회",
+    displayName: "Pastor Jun Park",
+    bio: "Sharing short, thoughtful QT reflections for believers who want depth without noise.",
+    favoriteVerse: "John 15:5",
+    churchName: "Grace Harbor Church",
     churchVisible: true,
     profileVisibility: "public",
     avatarLabel: "PJ",
@@ -45,15 +51,21 @@ export const profiles: UserProfile[] = [
     isOpenAccount: true,
     isVerifiedCreator: true,
     spiritualRole: "Teaching Pastor",
-    streakDays: 220
+    streakDays: 220,
+    privacy: {
+      defaultEntryVisibility: "followers",
+      panicPrivateModeEnabled: false,
+      openQtProfileEnabled: true,
+      profileVisibility: "public"
+    }
   },
   {
     id: "user-mina",
     handle: "mina-park",
-    displayName: "박미나",
-    bio: "청년부 리더. 말씀을 삶의 리듬으로 연결하는 질문을 좋아합니다.",
-    favoriteVerse: "갈라디아서 2:20",
-    churchName: "빛의길교회",
+    displayName: "Mina Park",
+    bio: "A young adult leader who loves turning QT into a practical rhythm for daily life.",
+    favoriteVerse: "Galatians 2:20",
+    churchName: "Grace Harbor Church",
     churchVisible: true,
     profileVisibility: "public",
     avatarLabel: "MP",
@@ -61,22 +73,34 @@ export const profiles: UserProfile[] = [
     isOpenAccount: true,
     isVerifiedCreator: false,
     spiritualRole: "Young Adult Leader",
-    streakDays: 64
+    streakDays: 64,
+    privacy: {
+      defaultEntryVisibility: "followers",
+      panicPrivateModeEnabled: false,
+      openQtProfileEnabled: true,
+      profileVisibility: "public"
+    }
   },
   {
     id: "user-daniel",
     handle: "daniel-lee",
-    displayName: "이다니엘",
-    bio: "찬양팀과 함께 섬기며 한 주의 예배를 준비합니다.",
-    favoriteVerse: "시편 27:4",
-    churchName: "빛의길교회",
+    displayName: "Daniel Lee",
+    bio: "Serving on the worship team and trying to keep ministry from replacing intimacy with God.",
+    favoriteVerse: "Psalm 27:4",
+    churchName: "Grace Harbor Church",
     churchVisible: false,
     profileVisibility: "church",
     avatarLabel: "DL",
     avatarTone: "from-sky-200 via-cyan-100 to-teal-100",
     isOpenAccount: false,
     isVerifiedCreator: false,
-    streakDays: 9
+    streakDays: 9,
+    privacy: {
+      defaultEntryVisibility: "group",
+      panicPrivateModeEnabled: false,
+      openQtProfileEnabled: false,
+      profileVisibility: "church"
+    }
   }
 ];
 
@@ -84,22 +108,22 @@ export const communities: Community[] = [
   {
     id: "community-grace",
     slug: "grace-harbor",
-    name: "빛의길교회 전체",
+    name: "Grace Harbor Church",
     kind: "church",
-    summary: "교회 전체가 하루의 QT를 나눌 수 있는 메인 공간입니다.",
-    churchName: "빛의길교회",
+    summary: "A church-wide QT space where members can share devotional reflections with care and clarity.",
+    churchName: "Grace Harbor Church",
     memberCount: 1248,
-    weeklyTheme: "작은 순종이 하루를 바꾸는가"
+    weeklyTheme: "Small obedience changes the shape of a day."
   },
   {
     id: "community-young",
     slug: "young-adults",
-    name: "청년 공동체",
+    name: "Young Adults Ministry",
     kind: "ministry",
-    summary: "직장, 진로, 관계 가운데 말씀을 붙드는 청년 공동체.",
-    churchName: "빛의길교회",
+    summary: "A ministry space for work, calling, relationships, and a steady devotional rhythm.",
+    churchName: "Grace Harbor Church",
     memberCount: 312,
-    weeklyTheme: "분주함 속에서 하나님을 보는 눈"
+    weeklyTheme: "Seeing God in a crowded city week."
   }
 ];
 
@@ -108,9 +132,9 @@ export const groups: Group[] = [
     id: "group-dawn",
     slug: "dawn-prayer",
     communityId: "community-grace",
-    name: "새벽기도 6시 팀",
-    summary: "출근 전에 QT를 나누며 서로를 위해 짧게 중보합니다.",
-    cadence: "매일 오전 6:00",
+    name: "6AM Dawn Prayer Team",
+    summary: "Members share one short QT and one prayer request before the workday begins.",
+    cadence: "Daily at 6:00 AM",
     privacy: "community",
     memberCount: 48
   },
@@ -118,9 +142,9 @@ export const groups: Group[] = [
     id: "group-new-family",
     slug: "new-family",
     communityId: "community-grace",
-    name: "새가족 QT 모임",
-    summary: "QT가 아직 낯선 분들을 위한 안전한 첫 걸음 공간.",
-    cadence: "화요일, 토요일",
+    name: "New Family QT Circle",
+    summary: "A safer first step for members who still find QT unfamiliar or intimidating.",
+    cadence: "Tuesday and Saturday",
     privacy: "invite",
     memberCount: 22
   },
@@ -128,9 +152,9 @@ export const groups: Group[] = [
     id: "group-worship",
     slug: "worship-team",
     communityId: "community-young",
-    name: "청년 찬양팀",
-    summary: "예배를 준비하며 받은 말씀과 기도를 나눕니다.",
-    cadence: "수요일, 주일",
+    name: "Young Adult Worship Team",
+    summary: "A team space for worship leaders to share Scripture and prayer before serving.",
+    cadence: "Wednesday and Sunday",
     privacy: "community",
     memberCount: 17
   }
@@ -153,118 +177,124 @@ export const qtEntries: QtEntry[] = [
     slug: "light-for-the-commute",
     authorId: "user-hana",
     date: "2026-04-06",
-    passage: "시편 119:105",
-    title: "출근길을 비추는 작은 등불",
+    passage: "Psalm 119:105",
+    title: "A lamp for the commute",
     reflection:
-      "오늘 말씀을 읽으며 거창한 계획보다 하루 한 걸음을 비추는 말씀이 더 필요하다는 걸 느꼈다. 요즘은 앞날을 다 알고 싶어 조급했는데, 하나님은 오늘 순종할 한 걸음을 먼저 보여주신다.",
+      "This morning reminded me that God rarely gives the whole map. He gives enough light for today. My anxiety wants a full plan, but the passage keeps pulling me back to one obedient step.",
     prayer:
-      "하나님, 오늘 해야 할 한 가지 순종을 놓치지 않게 해 주세요. 제 불안을 믿음으로 바꿔 주세요.",
-    standout: "말씀은 멀리 있는 미래보다 오늘의 발걸음을 비춘다.",
-    revealAboutGod: "하나님은 내 삶의 속도를 강요하지 않으시고 필요한 빛을 정확히 주신다.",
-    nextStep: "출근 전에 10분만이라도 말씀과 기도로 하루를 시작한다.",
-    prayerFocus: "불안보다 순종을 선택하는 마음.",
-    tags: ["출근길", "순종", "습관"],
+      "Lord, help me obey what You already made clear instead of delaying until I feel fully ready.",
+    standout: "Scripture often lights the next step, not the entire future.",
+    revealAboutGod: "God leads with patient clarity instead of pressure.",
+    nextStep: "Start the workday with ten quiet minutes before opening messages.",
+    prayerFocus: "Trade anxiety for obedient trust.",
+    tags: ["commute", "obedience", "habit"],
     mood: "hopeful",
     visibility: "group",
     groupId: "group-dawn",
-    communityId: "community-grace"
+    communityId: "community-grace",
+    visibilityUpdatedAt: "2026-04-06T06:12:00+09:00"
   },
   {
     id: "qt-2",
     slug: "abide-before-performing",
     authorId: "user-jun",
     date: "2026-04-06",
-    passage: "요한복음 15:5",
-    title: "열매보다 먼저 머무름",
+    passage: "John 15:5",
+    title: "Abide before you perform",
     reflection:
-      "사역은 분주하지만 열매의 근원은 활동량이 아니라 주님 안에 머무르는 깊이다. 오늘도 생산성보다 연결됨이 먼저라는 말씀 앞에 마음을 낮춘다.",
+      "Ministry can become busy enough to disguise spiritual dryness. This passage reminds me that fruit grows out of abiding, not activity. Connection comes before output.",
     prayer:
-      "예수님, 바쁜 사역의 이름으로 주님을 잃어버리지 않게 하소서. 먼저 머물고 그 다음 움직이게 하소서.",
-    standout: "열매는 머무름의 결과이지, 분주함의 결과가 아니다.",
-    revealAboutGod: "하나님은 결과보다 관계의 친밀함을 먼저 원하신다.",
-    nextStep: "다음 미팅 전에 3분 침묵으로 주님께 시선을 맞춘다.",
-    prayerFocus: "사역보다 주님을 먼저 사랑하는 심령.",
-    tags: ["머무름", "사역", "관계"],
+      "Jesus, keep me from doing spiritual work without staying near to You.",
+    standout: "Fruit is a result of abiding, not frantic effort.",
+    revealAboutGod: "God values relational nearness more than visible busyness.",
+    nextStep: "Pause for three quiet minutes before the next meeting.",
+    prayerFocus: "Love Christ more than ministry performance.",
+    tags: ["abiding", "ministry", "presence"],
     mood: "peaceful",
-    visibility: "public"
+    visibility: "public",
+    visibilityUpdatedAt: "2026-04-06T07:30:00+09:00"
   },
   {
     id: "qt-3",
     slug: "cross-shaped-courage",
     authorId: "user-mina",
     date: "2026-04-05",
-    passage: "갈라디아서 2:20",
-    title: "내가 사는 것 같지만 주님이 사시는 하루",
+    passage: "Galatians 2:20",
+    title: "Courage shaped by the cross",
     reflection:
-      "내가 주도권을 쥘수록 지치고 비교하게 된다. 그런데 오늘 말씀은 이미 그리스도와 함께 죽고 다시 산 존재라는 정체성을 붙들게 했다. 인정 욕구를 내려놓고 사랑으로 반응하고 싶다.",
+      "When I try to prove myself, I become reactive and tired. This passage anchors me again in the life of Christ within me, not the image I try to manage for others.",
     prayer:
-      "주님, 사람의 시선보다 십자가의 사랑이 더 크게 보이게 해 주세요. 오늘 제 안에서 사시는 주님을 신뢰합니다.",
-    standout: "정체성은 내가 증명하는 것이 아니라 그리스도 안에서 받는 것이다.",
-    revealAboutGod: "하나님은 나를 성과보다 더 깊은 사랑으로 정의하신다.",
-    nextStep: "오늘 한 사람에게 먼저 연락해 진심으로 격려한다.",
-    prayerFocus: "비교를 멈추고 사랑으로 반응하는 용기.",
-    tags: ["정체성", "십자가", "관계"],
+      "Lord, let Your love define me more than the opinions I fear most today.",
+    standout: "Identity is received in Christ, not built through constant self-defense.",
+    revealAboutGod: "God names us through grace before He sends us into action.",
+    nextStep: "Encourage one person today instead of comparing myself to them.",
+    prayerFocus: "Respond from love instead of insecurity.",
+    tags: ["identity", "cross", "relationships"],
     mood: "grateful",
-    visibility: "followers"
+    visibility: "followers",
+    visibilityUpdatedAt: "2026-04-05T22:00:00+09:00"
   },
   {
     id: "qt-4",
     slug: "one-thing-in-the-sanctuary",
     authorId: "user-daniel",
     date: "2026-04-05",
-    passage: "시편 27:4",
-    title: "분주한 준비 속에서도 한 가지",
+    passage: "Psalm 27:4",
+    title: "One thing in the middle of serving",
     reflection:
-      "주일을 준비하며 할 일이 많았지만 다윗의 한 가지 소원이 중심을 다시 잡아 주었다. 예배를 잘 만드는 것이 목적이 아니라 주님의 아름다움을 바라보는 것이 목적이다.",
+      "There is always enough ministry prep to lose the point of worship itself. This verse simplified my inner world again: the goal is not a flawless set, but delight in the Lord.",
     prayer:
-      "하나님, 예배 준비 가운데 제 마음이 먼저 예배하게 해 주세요. 기술보다 임재를 사모하게 해 주세요.",
-    standout: "예배 사역의 핵심은 완성도가 아니라 주님을 바라보는 중심이다.",
-    revealAboutGod: "하나님은 우리의 분주함 속에서도 중심을 단순하게 붙잡게 하신다.",
-    nextStep: "연습 시작 전에 팀과 5분 침묵기도를 드린다.",
-    prayerFocus: "준비보다 임재를 사모하는 마음.",
-    tags: ["예배", "중심", "사역"],
+      "God, let my heart worship before my hands serve.",
+    standout: "The goal of worship ministry is presence, not polished output.",
+    revealAboutGod: "God gently recenters distracted people on the one thing that matters.",
+    nextStep: "Begin team rehearsal with five minutes of silence and prayer.",
+    prayerFocus: "Long for presence more than performance.",
+    tags: ["worship", "focus", "service"],
     mood: "peaceful",
     visibility: "community",
     communityId: "community-young",
-    groupId: "group-worship"
+    groupId: "group-worship",
+    visibilityUpdatedAt: "2026-04-05T20:45:00+09:00"
   },
   {
     id: "qt-5",
-    slug: "quiet-courage-for-newcomers",
+    slug: "rest-for-newcomers",
     authorId: "user-hana",
     date: "2026-04-04",
-    passage: "마태복음 11:28",
-    title: "낯선 사람에게도 쉬게 하시는 예수님",
+    passage: "Matthew 11:28",
+    title: "Rest for people who still feel new",
     reflection:
-      "새가족 모임을 생각하면 어색함이 먼저 떠오르지만, 예수님은 수고한 사람을 먼저 쉬게 하신다. 누군가를 맞이할 때 분위기보다 안식을 전하는 사람이 되고 싶다.",
+      "I keep thinking about how many people enter church spaces already tense. Jesus meets the weary first with rest, not pressure. I want that to shape how I welcome people too.",
     prayer:
-      "예수님, 제가 만나는 사람들에게 편안함과 따뜻함을 전하게 해 주세요.",
-    standout: "복음은 먼저 쉬게 하는 초대다.",
-    revealAboutGod: "하나님은 긴장한 마음을 몰아세우지 않고 안식으로 부르신다.",
-    nextStep: "이번 주 새가족 한 분에게 식사 제안을 해 본다.",
-    prayerFocus: "낯선 이를 편안하게 맞이하는 사랑.",
-    tags: ["새가족", "환대", "안식"],
+      "Lord, make me someone who carries warmth instead of spiritual pressure.",
+    standout: "The gospel sounds like rest before it sounds like performance.",
+    revealAboutGod: "God receives tired people without shaming their slowness.",
+    nextStep: "Invite one new person for coffee this week.",
+    prayerFocus: "Become a gentle presence for newcomers.",
+    tags: ["welcome", "rest", "care"],
     mood: "peaceful",
-    visibility: "private"
+    visibility: "private",
+    visibilityUpdatedAt: "2026-04-04T08:05:00+09:00"
   },
   {
     id: "qt-6",
-    slug: "gentle-strength-in-the-city",
+    slug: "strength-for-a-tired-city",
     authorId: "user-jun",
     date: "2026-04-03",
-    passage: "이사야 40:31",
-    title: "도시의 피로 속에서도 새 힘",
+    passage: "Isaiah 40:31",
+    title: "Strength for a tired city",
     reflection:
-      "지친 성도들에게 필요한 것은 더 강한 압박이 아니라 하나님께 소망을 두는 리듬이다. QT는 의무의 무게보다 회복의 통로가 되어야 한다고 다시 느꼈다.",
+      "So many believers are not resistant, just exhausted. QT cannot feel like one more burden. It has to become a place of breath, recovery, and hope.",
     prayer:
-      "지친 영혼들이 말씀 안에서 다시 숨을 쉬게 해 주세요.",
-    standout: "기다림은 멈춤이 아니라 새 힘을 받는 자리다.",
-    revealAboutGod: "하나님은 지친 사람을 정죄하지 않고 새 힘을 공급하신다.",
-    nextStep: "오늘 만나는 성도 한 명에게 회복의 말씀을 전한다.",
-    prayerFocus: "피곤한 영혼들이 하나님 안에서 새 힘을 얻게 하소서.",
-    tags: ["회복", "도시", "기다림"],
+      "Give tired hearts space to breathe again in Your presence.",
+    standout: "Waiting on God is not passive. It is where worn-out hearts are renewed.",
+    revealAboutGod: "God meets tired people with renewal, not condemnation.",
+    nextStep: "Send one message of encouragement to a weary member today.",
+    prayerFocus: "Let our church rediscover quiet strength in God.",
+    tags: ["renewal", "city", "hope"],
     mood: "hopeful",
-    visibility: "public"
+    visibility: "public",
+    visibilityUpdatedAt: "2026-04-03T07:45:00+09:00"
   }
 ];
 
@@ -273,21 +303,21 @@ export const comments: Comment[] = [
     id: "comment-1",
     entryId: "qt-1",
     authorId: "user-mina",
-    body: "한 걸음의 순종이라는 표현이 너무 좋네요. 오늘 저도 딱 그 마음이 필요했어요.",
+    body: "The phrase about one obedient step really stayed with me today too.",
     createdAt: "2026-04-06T06:32:00+09:00"
   },
   {
     id: "comment-2",
     entryId: "qt-2",
     authorId: "user-hana",
-    body: "성과보다 연결됨이라는 말에 마음이 멈췄어요. 오늘 일하는 방식에도 적용해 보려고요.",
+    body: "Connection before output is exactly what I needed to hear before work.",
     createdAt: "2026-04-06T08:10:00+09:00"
   },
   {
     id: "comment-3",
     entryId: "qt-4",
     authorId: "user-hana",
-    body: "예배 준비가 임재를 가리지 않도록 같이 기도할게요.",
+    body: "Praying that your team feels His presence before anything else this week.",
     createdAt: "2026-04-05T21:00:00+09:00"
   }
 ];
@@ -317,21 +347,21 @@ export const musicTracks: MusicTrack[] = [
   {
     id: "track-dew",
     title: "Morning Dew",
-    subtitle: "Warm pad for first-light QT",
+    subtitle: "Warm ambient pads for first-light QT.",
     durationLabel: "Loop",
     enginePreset: "dew"
   },
   {
     id: "track-rain",
     title: "Quiet Rain",
-    subtitle: "Soft rain bed for calm reflection",
+    subtitle: "Soft rain texture for slower reflection.",
     durationLabel: "Loop",
     enginePreset: "rain"
   },
   {
     id: "track-chapel",
     title: "Chapel Night",
-    subtitle: "Slow ambient tones for prayer",
+    subtitle: "Slow harmonic tones for prayer.",
     durationLabel: "Loop",
     enginePreset: "chapel"
   }
@@ -343,56 +373,64 @@ export const subscriptionPlans: SubscriptionPlan[] = [
     name: "Starter",
     monthlyPrice: "Free",
     target: "Individuals building the habit",
-    highlight: "All the core QT journaling and church sharing basics.",
-    features: ["Unlimited personal QT entries", "Group/community sharing", "Focus session music"]
+    highlight: "Core QT journaling, safe sharing, and focus sessions.",
+    features: ["Unlimited personal QT entries", "Group and community sharing", "Focus session music"]
   },
   {
     id: "plus",
     name: "QT Plus",
-    monthlyPrice: "₩4,900 / month",
+    monthlyPrice: "KRW 4,900 / month",
     target: "Cheaper than most printed QT books",
-    highlight: "Planned for smart summaries, richer archives, and premium session tools.",
-    features: ["Advanced archive search", "Expanded session music", "Template packs and reflections"]
+    highlight: "Future plan for richer archives, prompts, and private growth tools.",
+    features: ["Advanced archive search", "Expanded session music", "Template packs"]
   },
   {
     id: "creator",
     name: "Open QT Creator",
     monthlyPrice: "Planned",
-    target: "Pastors, mentors, and public QT sharers",
-    highlight: "Future monetization path for trusted open QT accounts.",
-    features: ["Paid supporter posts", "Subscriber-only reflections", "Creator analytics"]
+    target: "Pastors, mentors, and trusted public sharers",
+    highlight: "Future monetization for public teachers and spiritual mentors.",
+    features: ["Subscriber-only reflections", "Supporter posts", "Creator analytics"]
   },
   {
     id: "church",
     name: "Church Admin",
     monthlyPrice: "Pilot",
-    target: "Churches running community-wide adoption",
-    highlight: "Designed for church dashboards and member care workflows later.",
-    features: ["Community admin controls", "Attendance insights", "Group launch templates"]
+    target: "Churches running wider adoption",
+    highlight: "Future church management and care workflows.",
+    features: ["Community admin controls", "Group launch tools", "Pastoral insights"]
   }
 ];
 
 export const guidedPrompts = [
-  "무엇이 가장 마음에 남았나요?",
-  "이 말씀은 하나님에 대해 무엇을 보여주나요?",
-  "오늘 삶에서 어떻게 순종할 수 있을까요?",
-  "무엇을 위해 기도해야 하나요?"
+  "What stood out to you most?",
+  "What does this reveal about God?",
+  "How should your life change today?",
+  "What will you pray for?"
 ] as const;
 
 export const feedFilters: Array<{ key: "all" | "group" | "community" | "following" | "public"; label: string }> = [
-  { key: "all", label: "전체" },
-  { key: "group", label: "그룹" },
-  { key: "community", label: "커뮤니티" },
-  { key: "following", label: "팔로잉" },
-  { key: "public", label: "오픈 QT" }
+  { key: "all", label: "All" },
+  { key: "group", label: "Groups" },
+  { key: "community", label: "Community" },
+  { key: "following", label: "Following" },
+  { key: "public", label: "Public" }
 ];
 
 export const visibilityLabels: Record<VisibilityScope, string> = {
-  private: "나만 보기",
-  group: "선택 그룹",
-  community: "커뮤니티 공개",
-  followers: "팔로워 전용",
-  public: "전체 공개"
+  private: "Only me",
+  group: "Specific group",
+  community: "Church community",
+  followers: "Followers only",
+  public: "Fully public"
+};
+
+export const visibilityDescriptions: Record<VisibilityScope, string> = {
+  private: "Visible only to you. Safe default for honest writing.",
+  group: "Visible only to the one group you selected for this QT.",
+  community: "Visible across your church or ministry community.",
+  followers: "Visible to people who intentionally follow your open QT account.",
+  public: "Visible on your public profile and eligible for open discovery."
 };
 
 export function getCurrentUser() {
@@ -530,13 +568,13 @@ export function getDiscoveryCreators() {
     .map((profile) => ({
       ...profile,
       followerCount: follows.filter((follow) => follow.followingId === profile.id).length + (profile.id === "user-jun" ? 328 : 91),
-      publicEntryCount: qtEntries.filter((entry) => entry.authorId === profile.id && (entry.visibility === "public" || entry.visibility === "followers")).length
+      publicEntryCount: qtEntries.filter((entry) => entry.authorId === profile.id && entry.visibility === "public").length
     }));
 }
 
 export function getOpenEntriesForUser(userId: string) {
   return qtEntries
-    .filter((entry) => entry.authorId === userId && canUserViewEntry(entry))
+    .filter((entry) => entry.authorId === userId && entry.visibility === "public")
     .sort((left, right) => right.date.localeCompare(left.date))
     .map(decorateEntry);
 }

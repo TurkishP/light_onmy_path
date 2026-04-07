@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { authFlowSteps, authImplementationNotes, authProviders } from "@/lib/auth/providers";
+import { SignInList } from "@/components/auth/sign-in-list";
+import { authFlowSteps, authImplementationNotes, getAuthProviderStatuses } from "@/lib/auth/providers";
 
 export default async function AuthPage({
   searchParams
@@ -8,40 +8,27 @@ export default async function AuthPage({
 }) {
   const { provider } = await searchParams;
   const selected = provider;
+  const providerStatuses = getAuthProviderStatuses();
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.94fr_1.06fr]">
       <section className="panel-strong rounded-[36px] p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Auth MVP</p>
-        <h1 className="display-font mt-4 text-5xl leading-none text-slate-900">Choose the sign-in path that already fits church life.</h1>
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Real social auth</p>
+        <h1 className="display-font mt-4 text-5xl leading-none text-slate-900">Sign in with the providers your church users already trust.</h1>
         <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600">
-          The live repo ships a demo auth shell for local pilots, but the architecture is prepared for Supabase social login with Google,
-          Kakao, Apple, and Naver.
+          This screen uses real OAuth plumbing through provider APIs with NextAuth. If social credentials are not configured yet, you can
+          still enter the app with the demo sign-in button.
         </p>
 
-        <div className="mt-8 grid gap-4">
-          {authProviders.map((provider) => (
-            <Link
-              key={provider.key}
-              href={`/onboarding?provider=${provider.key}`}
-              className={`rounded-[28px] bg-gradient-to-br ${provider.accent} p-5 transition hover:-translate-y-0.5`}
-            >
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-lg font-semibold text-slate-900">Continue with {provider.label}</p>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">{provider.subtitle}</p>
-                </div>
-                <span className="rounded-full bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-700">
-                  {provider.key}
-                </span>
-              </div>
-            </Link>
-          ))}
+        <SignInList providers={providerStatuses} />
+
+        <div className="mt-5 rounded-3xl border border-slate-200 bg-slate-50 px-5 py-4 text-sm leading-6 text-slate-600">
+          Social sign-in buttons are enabled only after their client IDs and secrets are added to `.env.local`.
         </div>
 
         {selected ? (
           <div className="mt-6 rounded-3xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm text-emerald-900">
-            Demo redirect detected: {selected}. In production this is where the OAuth callback would resume onboarding.
+            Auth callback detected for {selected}. If this provider is configured, the session will continue through the real callback flow.
           </div>
         ) : null}
       </section>
@@ -64,8 +51,16 @@ export default async function AuthPage({
         <div className="panel rounded-[32px] p-6">
           <p className="text-sm font-semibold text-slate-900">Provider notes</p>
           <div className="mt-5 space-y-3">
+            {providerStatuses.map((provider) => (
+              <div key={provider.key} className="rounded-3xl bg-white/75 p-4 text-sm leading-7 text-slate-600">
+                <p className="font-semibold text-slate-900">{provider.label}</p>
+                <p className="mt-1">{provider.notes[0]}</p>
+                <p className="mt-1">{provider.notes[1]}</p>
+                <p className="mt-2 text-xs uppercase tracking-[0.16em] text-slate-500">{provider.callbackPath}</p>
+              </div>
+            ))}
             {authImplementationNotes.map((note) => (
-              <div key={note} className="rounded-3xl bg-white/75 p-4 text-sm leading-7 text-slate-600">
+              <div key={note} className="rounded-3xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-600">
                 {note}
               </div>
             ))}

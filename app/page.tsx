@@ -7,19 +7,19 @@ import { communities, guidedPrompts, subscriptionPlans } from "@/lib/data/mock";
 const screenPreviews = [
   {
     title: "Guided QT writing",
-    body: "Move from passage to prayer in a few calm prompts instead of staring at a blank page.",
+    body: "Move from passage to prayer in a few calm prompts instead of facing a blank page alone.",
     metric: "3 min",
     detail: "Fast-start devotional flow"
   },
   {
-    title: "Selective sharing",
-    body: "One QT can stay private, go to a small group, or become an open public reflection.",
+    title: "Trust-first sharing",
+    body: "Every QT clearly says who can see it, starts private by default, and can be edited later.",
     metric: "5 scopes",
-    detail: "Privacy built in from day one"
+    detail: "Privacy built into the writing flow"
   },
   {
     title: "Open QT discovery",
-    body: "Follow trusted pastors, leaders, and friends who choose to share their QT openly.",
+    body: "Trusted leaders and mature believers can intentionally share public reflections that others learn from.",
     metric: "Creator-ready",
     detail: "Future monetization path"
   }
@@ -36,27 +36,27 @@ export default function LandingPage() {
             </span>
             <div className="space-y-4">
               <h1 className="display-font max-w-3xl text-5xl leading-none text-slate-900 sm:text-6xl lg:text-7xl">
-                A calmer, social, habit-forming QT platform for real church life.
+                A calmer, more social, privacy-first QT platform for real church life.
               </h1>
               <p className="max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
-                Light On My Path helps people start QT faster, share it more safely, and stay consistent with their church and trusted
-                mentors. It is built to feel warmer and cheaper than carrying another printed QT subscription.
+                Light On My Path helps people begin QT faster, stay consistent with community support, and share only when they truly mean
+                to. It is designed to feel safer, warmer, and cheaper than carrying another printed QT subscription.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-3">
               <Link href="/auth" className="rounded-full bg-pine px-6 py-3 text-sm font-semibold text-white">
-                Start the onboarding flow
+                Start the sign-in flow
               </Link>
               <Link href="/feed" className="rounded-full border border-slate-200 bg-white/75 px-6 py-3 text-sm font-semibold text-slate-700">
-                View the MVP feed
+                View the privacy-aware feed
               </Link>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
               <StatCard label="Starter friction" value="Low" detail="Prompted flow reduces blank-page fatigue." icon="01" />
-              <StatCard label="Sharing control" value="Granular" detail="Private, group, community, follower, and public scopes." icon="02" />
-              <StatCard label="Monetization" value="Ready" detail="Subscription tiers baked into the product model." icon="03" />
+              <StatCard label="Sharing control" value="Explicit" detail="Private, group, community, follower, and public scopes." icon="02" />
+              <StatCard label="Monetization" value="Ready" detail="Open QT and church plans are part of the model." icon="03" />
             </div>
           </div>
         </div>
@@ -79,7 +79,7 @@ export default function LandingPage() {
           </div>
 
           <div className="panel rounded-[32px] p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Supported sign-in direction</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">Provider-backed auth</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {authProviders.map((provider) => (
                 <div key={provider.key} className={`rounded-3xl bg-gradient-to-br ${provider.accent} p-4`}>
@@ -95,8 +95,8 @@ export default function LandingPage() {
       <section className="panel rounded-[36px] p-6 sm:p-8">
         <SectionHeading
           eyebrow="MVP product surface"
-          title="Built to serve private devotion, trusted community, and open spiritual influence."
-          description="The MVP intentionally covers the whole product loop instead of stopping at journaling: onboarding, writing, selective sharing, discovery, follow relationships, focus sessions, and business scaffolding."
+          title="Built to support private devotion, trusted community, and intentional public teaching."
+          description="The MVP covers the full loop: real auth plumbing, private-first writing, selective sharing, discovery, open QT profiles, focus sessions, and product foundations for startup growth."
         />
 
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
@@ -104,7 +104,7 @@ export default function LandingPage() {
             <p className="text-sm font-semibold text-pine">Friction reduction</p>
             <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-600">
               {guidedPrompts.map((prompt) => (
-                <li key={prompt}>• {prompt}</li>
+                <li key={prompt}>- {prompt}</li>
               ))}
             </ul>
           </div>

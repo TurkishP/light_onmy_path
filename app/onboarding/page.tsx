@@ -61,10 +61,11 @@ export default async function OnboardingPage({
 
           <div className="rounded-[30px] bg-white/80 p-6">
             <p className="text-sm font-semibold text-slate-900">Default sharing preference</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600">Private is preselected so new users never feel accidentally exposed.</p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {Object.entries(visibilityLabels).map(([scope, label]) => (
                 <label key={scope} className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white px-4 py-3 text-sm text-slate-700">
-                  <input type="radio" name="visibility" defaultChecked={scope === "group"} />
+                  <input type="radio" name="visibility" defaultChecked={scope === "private"} />
                   <span>{label}</span>
                 </label>
               ))}
