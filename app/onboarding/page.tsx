@@ -1,4 +1,8 @@
+import { getServerSession } from "next-auth";
 import Link from "next/link";
+import { SessionAvatar } from "@/components/ui/session-avatar";
+import { authOptions } from "@/lib/auth/options";
+import { getSessionAvatarLabel, getSessionDisplayName } from "@/lib/auth/session-user";
 import { communities, getCurrentUser, groups, visibilityLabels } from "@/lib/data/mock";
 
 export default async function OnboardingPage({
@@ -7,7 +11,10 @@ export default async function OnboardingPage({
   searchParams: Promise<{ provider?: string }>;
 }) {
   const { provider = "google" } = await searchParams;
+  const session = await getServerSession(authOptions);
   const currentUser = getCurrentUser();
+  const displayName = getSessionDisplayName(session?.user?.name, currentUser.displayName);
+  const avatarLabel = getSessionAvatarLabel(session?.user?.name, currentUser.avatarLabel);
 
   return (
     <div className="grid gap-6 xl:grid-cols-[1.02fr_0.98fr]">
@@ -25,17 +32,24 @@ export default async function OnboardingPage({
         <form className="mt-8 space-y-5">
           <div className="grid gap-5 md:grid-cols-[0.4fr_0.6fr]">
             <div className="rounded-[30px] bg-white/75 p-6">
-              <div className={`flex h-24 w-24 items-center justify-center rounded-[28px] bg-gradient-to-br ${currentUser.avatarTone} text-2xl font-semibold text-slate-700`}>
-                {currentUser.avatarLabel}
-              </div>
+              <SessionAvatar
+                image={session?.user?.image}
+                name={session?.user?.name}
+                fallbackLabel={avatarLabel}
+                className="h-24 w-24 rounded-[28px]"
+                labelClassName="text-2xl font-semibold text-slate-700"
+                imageClassName="rounded-[28px]"
+              />
               <p className="mt-4 text-sm font-semibold text-slate-900">Profile photo</p>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Start with initials for the pilot, then support uploads and avatar crop later.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Social login profile images are used immediately when available. If a provider does not return one, the pilot falls back to initials.
+              </p>
             </div>
 
             <div className="grid gap-4">
               <label className="grid gap-2">
                 <span className="text-sm font-medium text-slate-700">Display name</span>
-                <input defaultValue={currentUser.displayName} className="rounded-2xl border border-white/80 bg-white/85 px-4 py-3 outline-none" />
+                <input defaultValue={displayName} className="rounded-2xl border border-white/80 bg-white/85 px-4 py-3 outline-none" />
               </label>
               <label className="grid gap-2">
                 <span className="text-sm font-medium text-slate-700">Short bio</span>
